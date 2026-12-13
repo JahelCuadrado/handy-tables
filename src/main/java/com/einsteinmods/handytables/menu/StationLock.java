@@ -70,7 +70,9 @@ public final class StationLock {
     int previous = slots.menuSlot();
     if (previous != StationSlotLock.NO_MENU_SLOT) {
       Slot locked = menu.slots.get(previous);
-      Slot plain = new Slot(locked.container, locked.getContainerSlot(), locked.x, locked.y);
+      Slot plain =
+          new Slot(
+              locked.container, locked.getContainerSlot(), locked.x, locked.y, locked.getSection());
       plain.index = locked.index;
       menu.slots.set(previous, plain);
     }

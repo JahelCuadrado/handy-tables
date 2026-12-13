@@ -79,7 +79,7 @@ public final class StationMenusGameTest {
 
     menu.getSlot(STONECUTTER_INPUT).set(new ItemStack(Items.STONE));
     PortableStonecutterMenu stonecutter = (PortableStonecutterMenu) menu;
-    helper.assertTrue(stonecutter.getNumberOfVisibleRecipes() > 0, "stone has stonecutter recipes");
+    helper.assertTrue(!stonecutter.getVisibleRecipes().isEmpty(), "stone has stonecutter recipes");
     menu.clickMenuButton(player, FIRST_RECIPE);
 
     helper.assertFalse(

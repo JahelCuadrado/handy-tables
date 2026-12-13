@@ -6,7 +6,7 @@ straight from your inventory: middle-click the item and it opens, no need to pla
 Always leaving crafting tables behind wherever you go? Tired of placing a table just to craft one
 thing and then breaking it again? This is the mod for you.
 
-Fabric mod for Minecraft 26.3.
+Fabric mod for Minecraft 26.3 or 26.4.
 
 ## Features
 
@@ -55,7 +55,7 @@ Install it on both client and server: the server is the one that opens the stati
 
 ## Requirements
 
-Minecraft 26.3 · Fabric Loader 0.19.5+ · Fabric API · Java 25. Optional: Mod Menu, for the
+Minecraft 26.3 or 26.4 · Fabric Loader 0.19.5+ (0.20.1+ on 26.4) · Fabric API · Java 25. Optional: Mod Menu, for the
 settings screen.
 
 ## Development

@@ -45,8 +45,9 @@ public final class CursorKeeper {
 
   /** Called right before an open request for {@code station} is sent. */
   static void rememberBeforeOpening(Minecraft minecraft, Station station) {
-    cursorX = minecraft.mouseHandler.xpos();
-    cursorY = minecraft.mouseHandler.ypos();
+    MouseHandlerAccessor mouse = (MouseHandlerAccessor) minecraft.mouseHandler;
+    cursorX = mouse.handytables$xpos();
+    cursorY = mouse.handytables$ypos();
     deadline = Util.getMillis() + TIMEOUT_MILLIS;
     expectedMenu = menuType(station);
   }
@@ -64,14 +65,14 @@ public final class CursorKeeper {
       return;
     }
     MouseHandler mouse = minecraft.mouseHandler;
+    MouseHandlerAccessor accessor = (MouseHandlerAccessor) mouse;
     Window window = minecraft.getWindow();
     if (mouse.isMouseGrabbed()
-        || mouse.xpos() != window.getScreenWidth() / HALF
-        || mouse.ypos() != window.getScreenHeight() / HALF) {
+        || accessor.handytables$xpos() != window.getScreenWidth() / HALF
+        || accessor.handytables$ypos() != window.getScreenHeight() / HALF) {
       return;
     }
     InputConstants.releaseMouse(window, cursorX, cursorY);
-    MouseHandlerAccessor accessor = (MouseHandlerAccessor) mouse;
     accessor.handytables$setXpos(cursorX);
     accessor.handytables$setYpos(cursorY);
   }

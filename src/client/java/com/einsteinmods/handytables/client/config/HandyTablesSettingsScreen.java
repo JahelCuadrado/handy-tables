@@ -4,7 +4,7 @@ import com.einsteinmods.handytables.config.ClientSettingsFile;
 import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.AbstractSelectionList;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
@@ -16,7 +16,6 @@ import net.minecraft.client.gui.layouts.Layout;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -41,11 +40,17 @@ public final class HandyTablesSettingsScreen extends Screen {
   private static final Component RESET_ALL = Component.translatable("controls.reset");
   private static final Tooltip RESET_ALL_TOOLTIP = tooltip("reset");
   private static final Component UNDO = Component.translatable(KEY_PREFIX + "undo");
+  private static final Component GENERAL_TAB_TITLE =
+      Component.translatable(KEY_PREFIX + "category.general");
   private static final Tooltip UNDO_TOOLTIP = tooltip("undo");
 
   /** Darker texture behind the description pane, as YACL. */
   private static final Identifier MENU_LIST_BACKGROUND =
       Identifier.withDefaultNamespace("textures/gui/menu_list_background.png");
+
+  /** Vanilla's in-world footer separator ({@code Screen#INWORLD_FOOTER_SEPARATOR}, private). */
+  private static final Identifier INWORLD_FOOTER_SEPARATOR =
+      Identifier.withDefaultNamespace("textures/gui/inworld_footer_separator.png");
 
   /** Background and separator textures tile in squares of this size. */
   private static final int TEXTURE_SIZE = 32;
@@ -107,7 +112,8 @@ public final class HandyTablesSettingsScreen extends Screen {
 
   @Override
   protected void init() {
-    MenuTabBar bar = MenuTabBar.builder(tabManager, width).addTabs(generalTab).build();
+    MenuTabBar bar =
+        MenuTabBar.builder(tabManager, width).addTab(GENERAL_TAB_TITLE, generalTab).build();
     tabBar = bar;
     addRenderableWidget(bar);
     bar.selectTab(0, false);
@@ -134,7 +140,7 @@ public final class HandyTablesSettingsScreen extends Screen {
   protected void extractMenuBackground(GuiGraphicsExtractor graphics) {
     int headerHeight = tabBar == null ? 0 : tabBar.getRectangle().bottom();
     graphics.blit(
-        RenderPipelines.GUI_TEXTURED,
+        GuiPipeline.TEXTURED,
         CreateWorldScreen.TAB_HEADER_BACKGROUND,
         0,
         0,
@@ -149,17 +155,14 @@ public final class HandyTablesSettingsScreen extends Screen {
 
   /** Darker description pane with a separator along its left edge, as YACL. */
   @Override
-  public void extractBackground(
-      GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-    super.extractBackground(graphics, mouseX, mouseY, partialTick);
+  public void extractBackground(GuiGraphicsExtractor graphics) {
+    super.extractBackground(graphics);
     if (rightPane == null) {
       return;
     }
     graphics.blit(
-        RenderPipelines.GUI_TEXTURED,
-        minecraft.level == null
-            ? MENU_LIST_BACKGROUND
-            : AbstractSelectionList.INWORLD_MENU_LIST_BACKGROUND,
+        GuiPipeline.TEXTURED,
+        minecraft.level == null ? MENU_LIST_BACKGROUND : Screen.INWORLD_MENU_LIST_BACKGROUND,
         rightPane.left(),
         rightPane.top(),
         rightPane.right(),
@@ -172,7 +175,7 @@ public final class HandyTablesSettingsScreen extends Screen {
     graphics.pose().translate(rightPane.left(), rightPane.top());
     graphics.pose().rotate(VERTICAL_RADIANS);
     graphics.blit(
-        RenderPipelines.GUI_TEXTURED,
+        GuiPipeline.TEXTURED,
         minecraft.level == null ? FOOTER_SEPARATOR : INWORLD_FOOTER_SEPARATOR,
         0,
         0,
@@ -186,9 +189,8 @@ public final class HandyTablesSettingsScreen extends Screen {
   }
 
   @Override
-  public void extractRenderState(
-      GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-    super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+  public void extractRenderState(GuiGraphicsExtractor graphics) {
+    super.extractRenderState(graphics);
     if (descriptionArea != null) {
       description.extract(graphics, descriptionArea);
     }
@@ -260,11 +262,6 @@ public final class HandyTablesSettingsScreen extends Screen {
    */
   private final class GeneralTab implements Tab {
     private final FrameLayout bounds = new FrameLayout();
-
-    @Override
-    public Component getTabTitle() {
-      return Component.translatable(KEY_PREFIX + "category.general");
-    }
 
     @Override
     public Component getTabExtraNarration() {

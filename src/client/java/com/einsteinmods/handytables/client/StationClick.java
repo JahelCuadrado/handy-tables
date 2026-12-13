@@ -11,6 +11,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -69,10 +70,12 @@ public final class StationClick {
         || !((Object) screen instanceof AbstractContainerScreenAccessor access)) {
       return true;
     }
-    Slot slot = access.handytables$hoveredSlot();
-    if (slot == null
-        || !(slot.container instanceof Inventory inventory)
-        || inventory.player != player) {
+    SlotWidget hovered = access.handytables$hoveredSlot();
+    if (hovered == null) {
+      return true;
+    }
+    Slot slot = hovered.slot();
+    if (!(slot.container instanceof Inventory inventory) || inventory.player != player) {
       return true;
     }
     if (ClientStationLock.isLockedSlot(containerScreen.getMenu(), slot)) {

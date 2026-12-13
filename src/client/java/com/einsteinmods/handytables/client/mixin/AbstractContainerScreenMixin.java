@@ -13,18 +13,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * The padlock over a locked station slot, drawn right after vanilla {@code
- * AbstractContainerScreen#extractSlots} (inside {@code extractContents}' offset to the screen
- * corner, above the items, below the carried item and tooltip; skipped with the slots when the
- * recipe book covers them). Cost: one null check per container screen frame while no station is
- * open.
+ * AbstractContainerScreen#extractSlots} (screen coordinates, above the slot widgets' items, below
+ * the carried item and tooltip; skipped with the slots when the recipe book covers them). Cost: one
+ * null check per container screen frame while no station is open.
  */
 @Mixin(AbstractContainerScreen.class)
 abstract class AbstractContainerScreenMixin {
   @Shadow @Final protected AbstractContainerMenu menu;
+  @Shadow protected int leftPos;
+  @Shadow protected int topPos;
 
   @Inject(method = "extractSlots", at = @At("TAIL"))
-  private void handytables$extractPadlock(
-      GuiGraphicsExtractor graphics, int mouseX, int mouseY, CallbackInfo ci) {
-    ClientStationLock.extractPadlock(menu, graphics);
+  private void handytables$extractPadlock(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+    ClientStationLock.extractPadlock(menu, graphics, leftPos, topPos);
   }
 }

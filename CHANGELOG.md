@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0+26.4 — 2026-12-13
+
+- Runs on Minecraft 26.4, with the same features as 1.0.0 for 26.3.
+
 ## 1.0.0 — 2026-10-24
 
 First release for Minecraft 26.3 (Fabric). Your workstations, straight from your inventory.

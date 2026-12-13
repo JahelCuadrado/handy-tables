@@ -1,6 +1,7 @@
 package com.einsteinmods.handytables.client;
 
 import com.einsteinmods.handytables.HandyTables;
+import com.einsteinmods.handytables.client.mixin.AbstractContainerScreenAccessor;
 import com.einsteinmods.handytables.core.InventorySlots;
 import com.einsteinmods.handytables.core.Station;
 import com.einsteinmods.handytables.core.StationSlotLock;
@@ -10,9 +11,10 @@ import com.einsteinmods.handytables.network.StationLockPayload;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.StackedItemContents;
@@ -78,6 +80,13 @@ public final class ClientStationLock {
         current.menuSlot() == StationSlotLock.NO_MENU_SLOT
             ? null
             : menu.getSlot(current.menuSlot());
+    // The screen's slot widgets keep the Slot objects they were built with: rebuild them so they
+    // show the locked slot, as vanilla does after replacing slots (CreativeModeInventoryScreen).
+    if (screen instanceof AbstractContainerScreen<?> containerScreen
+        && containerScreen.getMenu() == menu
+        && (Object) containerScreen instanceof AbstractContainerScreenAccessor access) {
+      access.handytables$updateSlotWidgets();
+    }
     // An open recipe book recounts only when Inventory#getTimesChanged moves.
     player.getInventory().setChanged();
   }
@@ -95,9 +104,10 @@ public final class ClientStationLock {
   /**
    * The padlock in the top right corner of the locked slot (the count sits bottom right), while it
    * holds the station. Called at the end of vanilla {@code AbstractContainerScreen#extractSlots},
-   * where the pose is already offset to the screen's corner, so slot coordinates apply as they are.
+   * which draws in screen coordinates, so slot coordinates are offset by the screen's corner.
    */
-  public static void extractPadlock(AbstractContainerMenu menu, GuiGraphicsExtractor graphics) {
+  public static void extractPadlock(
+      AbstractContainerMenu menu, GuiGraphicsExtractor graphics, int leftPos, int topPos) {
     Slot slot = lockedSlot;
     StationLock current = lock;
     if (slot == null
@@ -107,10 +117,10 @@ public final class ClientStationLock {
       return;
     }
     graphics.blitSprite(
-        RenderPipelines.GUI_TEXTURED,
+        GuiPipeline.TEXTURED,
         PADLOCK,
-        slot.x + PADLOCK_LEFT,
-        slot.y,
+        leftPos + slot.x + PADLOCK_LEFT,
+        topPos + slot.y,
         PADLOCK_SIZE,
         PADLOCK_SIZE);
   }

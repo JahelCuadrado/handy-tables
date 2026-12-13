@@ -2,6 +2,7 @@ package com.einsteinmods.handytables.gametest;
 
 import com.einsteinmods.handytables.client.ClientStationLock;
 import com.einsteinmods.handytables.client.config.HandyTablesSettingsScreen;
+import com.einsteinmods.handytables.client.mixin.MouseHandlerAccessor;
 import com.einsteinmods.handytables.gametest.mixin.ContainerScreenAccessor;
 import com.mojang.blaze3d.platform.NativeImage;
 import java.io.IOException;
@@ -121,7 +122,10 @@ public final class StationScreenClientGameTest implements FabricClientGameTest {
     context.waitTick();
     double[] after =
         context.computeOnClient(
-            mc -> new double[] {mc.mouseHandler.xpos(), mc.mouseHandler.ypos()});
+            mc -> {
+              MouseHandlerAccessor mouse = (MouseHandlerAccessor) mc.mouseHandler;
+              return new double[] {mouse.handytables$xpos(), mouse.handytables$ypos()};
+            });
     if (after[0] != target[0] || after[1] != target[1]) {
       throw new AssertionError(
           "cursor moved from ("

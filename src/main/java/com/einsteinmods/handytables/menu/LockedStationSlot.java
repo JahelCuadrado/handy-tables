@@ -27,7 +27,12 @@ final class LockedStationSlot extends Slot {
 
   /** Takes the place of {@code original}: same container slot, position and menu index. */
   LockedStationSlot(Slot original, StationLock lock) {
-    super(original.container, original.getContainerSlot(), original.x, original.y);
+    super(
+        original.container,
+        original.getContainerSlot(),
+        original.x,
+        original.y,
+        original.getSection());
     this.index = original.index;
     this.lock = lock;
   }

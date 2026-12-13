@@ -4,7 +4,9 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "ContainerScreenAccessor",
-    "MouseHandlerMixin"
+    "MouseHandlerMixin",
+    "RecipeBookComponentAccessor",
+    "RecipeBookScreenAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
