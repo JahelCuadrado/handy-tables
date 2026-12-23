@@ -23,8 +23,9 @@ Fabric mod for Minecraft 26.3 or 26.4.
   click or key can't move or drop it. Carrying a stack? Only the one in use is locked: the spares
   can be moved, dropped or added to as usual.
 - **The recipe book plays along:** it never uses the station in your hand as an ingredient.
-- **A real grindstone and anvil:** the grindstone gives you the experience from removing
-  enchantments, and the anvil wears out just like a placed one: chipped, damaged, then broken.
+- **The anvil wears out as you use it:** each use has the same chance to damage it as a placed one:
+  chipped, damaged, then broken.
+- **A real grindstone:** it gives you the experience from removing enchantments.
 - **Sounds right:** each station plays its placing sound when it opens, for you only. You can turn
   it off in the settings (Mod Menu's "Configure" button, or `config/handytables.json`).
 - **Works with Shulker Toolkit:** craft with the materials inside your shulker boxes and keep their
